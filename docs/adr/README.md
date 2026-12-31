@@ -10,4 +10,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-004](ADR-004-origin-clusters-and-rights.md) | Origin clusters and blocked media | accepted |
 | [ADR-005](ADR-005-pinned-contracts.md) | Contracts of ResearchKit from a pinned commit | accepted |
 | [ADR-006](ADR-006-decoder-worker.md) | Formats and isolation of the decoder | accepted |
-| [ADR-007](ADR-007-export-path.md) | Export path and transformation history | proposed |
+| [ADR-007](ADR-007-export-path.md) | Export path and transformation history | accepted |

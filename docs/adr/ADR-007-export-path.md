@@ -1,6 +1,6 @@
 # ADR-007 Export path and transformation history
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -40,4 +40,4 @@ The limits of the rates and of the side are conventions and were not derived fro
 
 ## Origin
 
-The order of the provenance check, the separate copies and the same post-processing come from chapter 8 of the guide. The other details were chosen during MF-01-03 and are not confirmed yet.
+The order of the provenance check, the separate copies and the same post-processing come from chapter 8 of the guide. The other details were chosen during MF-01-03, and the maintainer confirmed them on 2026-12-31.
