@@ -23,6 +23,7 @@ The arrows show dependencies. The domain stays independent of interface, databas
 | Module | Port | First contract test | Feature |
 |---|---|---|---|
 | `asset` | `Decoder.windows` | A damaged file is isolated | [MF-01-02](../planning/features/MF-01-02-isolated-decoder.md) |
+| `asset` | `Decoder.content`, `Exporter.export`, `CopyStore` | Originals stay unchanged, and all copies share one export path | [MF-01-03](../planning/features/MF-01-03-transformation-history.md) |
 | `signal_window` | `Detector.score` | No time span lies outside the source | [MF-02-01](../planning/features/MF-02-01-image-baseline.md) |
 | `provenance` | `ProvenancePort.verify` | A missing manifest yields an unknown status | [MF-03-01](../planning/features/MF-03-01-c2pa-provenance.md) |
 | `fusion` | `Fusion.combine` | A channel without data gets no score of zero | [MF-03-03](../planning/features/MF-03-03-late-fusion.md) |
@@ -34,6 +35,7 @@ The arrows show dependencies. The domain stays independent of interface, databas
 | Asset | asset_id, sha256, source, rights_ref, parent_ids, group_ids, origin_cluster | All derivatives stay in the same partition |
 | Decoding | asset_id, duration_ms, decode_revision, windows | The duration belongs to one decoder revision |
 | Window | asset_id, channel, start_ms, end_ms, sample_rate, decode_revision | Half-open bounds within the decoded length |
+| Copy | copy_id, file, sha256, original_id, original_sha256, export_path, channel, provenance, steps | Every step is named, and the original keeps its digest |
 | Signal | window_id, detector_rev, raw_score, quality, abstention_reason | Not evaluable is a state of its own |
 | Calibration | channel_set, dev_split, calibrator_digest, frozen_threshold | No adjustment on test sources |
 | ProvenanceCheck | manifest_state, validation, trust_policy, validator_version | Missing, invalid and untrusted are separate |
@@ -77,7 +79,7 @@ RemoteSensingVQA motivates a control without image content, and GraphRAGLab moti
 
 ## Processing
 
-1. Rights and origin are documented per original. The unchanged file is checked for provenance first. Normalised copies are stored separately with their transformation history.
+1. Rights and origin are documented per original. The unchanged file is checked for provenance first. Normalised copies are stored separately with their [transformation history](../adr/ADR-007-export-path.md).
 2. The decoder runs in an isolated worker with limits for CPU, memory, runtime, pixels and frames. Only [supported input](../adr/ADR-006-decoder-worker.md) is accepted, and referenced URLs are not fetched automatically.
 3. Connected groups of the same originals and identities are formed before frames are extracted. Only existing authorised group IDs are used.
 4. Audio and image scores are aggregated per origin. The fusion model is fitted on out-of-fold scores of the training data. Calibration and threshold use separate development data. A missing channel is never treated as a probability of zero.

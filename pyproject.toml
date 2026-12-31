@@ -8,7 +8,9 @@ license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "bb-research-contracts==0.1.0",
+    "numpy>=2.3,<3",
     "pillow>=13,<14",
+    "scipy>=1.16,<2",
 ]
 
 [project.urls]
@@ -48,6 +50,11 @@ convention = "google"
 strict = true
 files = ["src", "scripts", "tests"]
 mypy_path = ["scripts"]
+
+# SciPy has no type information.
+[[tool.mypy.overrides]]
+module = ["scipy", "scipy.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -91,11 +91,15 @@ def animation() -> bytes:
     return target.getvalue()
 
 
-@pytest.mark.parametrize("kind", ["PNG", "JPEG", "PPM"])
-def test_picture_is_one_window(tmp_path: Path, kind: str) -> None:
+@pytest.mark.parametrize(
+    ("kind", "libraries"), [("PNG", ["zlib"]), ("JPEG", ["libjpeg_turbo"]), ("PPM", [])]
+)
+def test_picture_is_one_window(tmp_path: Path, kind: str, libraries: list[str]) -> None:
     found = decode(tmp_path, picture(kind))
     assert found.duration_ms == 1
-    assert "pillow-" in found.decode_revision
+    # Another library would make the revision depend on the system without a reason.
+    tools = [tool.partition("-")[0] for tool in found.decode_revision.split()]
+    assert tools == ["isolated", "pillow", *libraries]
     assert found.windows == (
         Window(CaseId("a"), Channel.VISUAL, 0, 1, None, found.decode_revision),
     )

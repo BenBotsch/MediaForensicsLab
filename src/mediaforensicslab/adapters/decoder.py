@@ -13,6 +13,7 @@ from dataclasses import asdict, dataclass
 from hashlib import sha256
 from pathlib import Path
 from threading import Event, Timer
+from typing import Any
 
 from bb_contracts import CaseId
 
@@ -22,12 +23,16 @@ from mediaforensicslab.domain.asset import (
     DecodeError,
     DecodeFailure,
     Decoding,
+    Picture,
+    Sound,
+    Step,
     Window,
 )
 
 WORKER = ("-m", "mediaforensicslab.adapters.decoder_worker")
 
 _MAX_REPLY = 4096
+_INVALID = (ValueError, TypeError, KeyError, RecursionError)
 _TEXT = re.compile(r"[ -~]{1,200}")
 # Python needs this variable to start on Windows. Nothing else is passed on.
 _ENVIRONMENT = ("SYSTEMROOT",)
@@ -75,11 +80,22 @@ class IsolatedDecoder:
         if length_ms < 1:
             raise ValueError("the length of a window is not positive")
         content = self._read(asset, path)
-        reply = self._run(asset.asset_id, content)
+        reply = self._run(asset.asset_id, content, 0)
         try:
             return self._decoding(asset.asset_id, reply, length_ms)
-        except (ValueError, TypeError, KeyError, RecursionError):
+        except _INVALID:
             # The cause stays out, because it would quote the worker.
+            raise DecodeError(asset.asset_id, DecodeFailure.CRASHED, "invalid reply") from None
+
+    def content(self, asset: Asset, path: str) -> Picture | Sound:
+        """Decode a file. See `mediaforensicslab.ports.decoder.Decoder`."""
+        content = self._read(asset, path)
+        # The samples of a WAV file never need more space than the file itself.
+        most = max(3 * self._limits.pixels, len(content))
+        header, _, data = self._run(asset.asset_id, content, most).partition(b"\n")
+        try:
+            return self._content(asset.asset_id, header, data)
+        except _INVALID:
             raise DecodeError(asset.asset_id, DecodeFailure.CRASHED, "invalid reply") from None
 
     def _read(self, asset: Asset, path: str) -> bytes:
@@ -98,10 +114,13 @@ class IsolatedDecoder:
             raise DecodeError(asset.asset_id, DecodeFailure.CHANGED, "digest")
         return content
 
-    def _run(self, asset_id: CaseId, content: bytes) -> bytes:
-        """Return the reply of a worker that ended normally."""
+    def _run(self, asset_id: CaseId, content: bytes, most: int) -> bytes:
+        """Return the reply of a worker that ended normally.
+
+        With `most` above zero, the reply contains up to that many bytes of pixels or samples.
+        """
         limits = self._limits
-        numbers = (limits.memory, limits.cpu, limits.pixels, limits.samples)
+        numbers = (limits.memory, limits.cpu, limits.pixels, limits.samples, int(most > 0))
         with subprocess.Popen(
             [sys.executable, "-I", *WORKER, *map(str, numbers)],
             stdin=subprocess.PIPE,
@@ -125,8 +144,8 @@ class IsolatedDecoder:
                     process.stdin.close()
                 except OSError:
                     pass  # The worker ended early. Its exit code tells why.
-                reply = process.stdout.read(_MAX_REPLY + 1)
-                if len(reply) > _MAX_REPLY:
+                reply = process.stdout.read(_MAX_REPLY + most + 1)
+                if len(reply) > _MAX_REPLY + most:
                     process.kill()
                     raise DecodeError(asset_id, DecodeFailure.CRASHED, "invalid reply")
                 code = process.wait()
@@ -141,9 +160,7 @@ class IsolatedDecoder:
         return reply
 
     def _decoding(self, asset_id: CaseId, reply: bytes, length_ms: int) -> Decoding:
-        data = json.loads(reply)
-        if "reason" in data:
-            raise DecodeError(asset_id, DecodeFailure(data["reason"]), _text(data["detail"]))
+        data = _header(asset_id, reply)
         channel = Channel(data["channel"])
         duration, rate = data["duration_ms"], data["sample_rate"]
         revision = _text(data["decode_revision"])
@@ -165,6 +182,58 @@ class IsolatedDecoder:
                 for start in range(0, duration, length_ms)
             ),
         )
+
+    def _content(self, asset_id: CaseId, reply: bytes, payload: bytes) -> Picture | Sound:
+        data = _header(asset_id, reply)
+        revision = _text(data["decode_revision"])
+        source: dict[str, str | int | None] = {"format": _text(data["format"])}
+        if Channel(data["channel"]) is Channel.AUDIO:
+            rate, channels, bits, frames = (
+                _count(data[name]) for name in ("sample_rate", "channels", "bits", "frames")
+            )
+            if frames * channels > self._limits.samples:
+                raise ValueError("too many samples")
+            if len(payload) * 8 != frames * channels * bits:
+                raise ValueError("impossible length")
+            source |= {"sample_rate": rate, "channels": channels, "bits": bits, "frames": frames}
+            return Sound(rate, channels, bits, payload, (Step("decode", source, revision),))
+        width, height = _count(data["width"]), _count(data["height"])
+        orientation, background = data["orientation"], data["background"]
+        if width * height > self._limits.pixels:
+            raise ValueError("too many pixels")
+        if type(orientation) is not int or orientation not in range(1, 9):
+            raise ValueError("impossible orientation")
+        if background not in {None, "white"}:
+            raise ValueError("unknown background")
+        source |= {
+            "mode": _text(data["mode"]),
+            "width": _count(data["source_width"]),
+            "height": _count(data["source_height"]),
+        }
+        steps = (
+            Step("decode", source, revision),
+            Step("orient", {"orientation": orientation}, revision),
+            Step("convert", {"mode": "RGB", "bits": 8, "background": background}, revision),
+        )
+        return Picture(width, height, payload, steps)
+
+
+def _header(asset_id: CaseId, reply: bytes) -> dict[str, Any]:
+    """Return the statements of the worker or raise the failure that it reports."""
+    if len(reply) > _MAX_REPLY:
+        raise ValueError("the header is too long")
+    data = json.loads(reply)
+    if not isinstance(data, dict):
+        raise ValueError("not an object")
+    if "reason" in data:
+        raise DecodeError(asset_id, DecodeFailure(data["reason"]), _text(data["detail"]))
+    return data
+
+
+def _count(value: object) -> int:
+    if type(value) is not int or value < 1:
+        raise ValueError("invalid number")
+    return value
 
 
 def _text(value: object) -> str:

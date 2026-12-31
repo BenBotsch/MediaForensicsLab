@@ -1,0 +1,667 @@
+{
+  "schema": "copy-history@1",
+  "dataset_digest": "0f41e995ee2e9f9c0dce9d476edaee24601f71b7d22b2138ceb6a0dc09c8ad0a",
+  "export_path": {
+    "id": "fixtures-1",
+    "picture": {
+      "side": 12,
+      "codec": "jpeg",
+      "quality": 90
+    },
+    "sound": {
+      "sample_rate": 16000
+    }
+  },
+  "copies": [
+    {
+      "copy_id": "checker-01.fixtures-1",
+      "file": "checker-01.fixtures-1.jpg",
+      "sha256": "5c7681e17f842cd64c170430a17233299d0001c10565c2fb017c764bff77b7d0",
+      "original_id": "checker-01",
+      "original_sha256": "2882f15c6457e86b3fe95114efe97e7129f13fc494c4c855c00aacefe19e790e",
+      "export_path": "f2866b9421f13b719ed4a5bf0a66bd170af39ff93b926b1bf0f2f2e08085475f",
+      "channel": "visual",
+      "provenance": {
+        "manifest_state": "not_checked",
+        "validator_version": null
+      },
+      "steps": [
+        {
+          "name": "decode",
+          "parameters": {
+            "format": "PPM",
+            "mode": "L",
+            "width": 16,
+            "height": 16
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "orient",
+          "parameters": {
+            "orientation": 1
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "convert",
+          "parameters": {
+            "mode": "RGB",
+            "bits": 8,
+            "background": null
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "resample",
+          "parameters": {
+            "method": "lanczos",
+            "width": 12,
+            "height": 12
+          },
+          "tool": "pillow-13.0.0"
+        },
+        {
+          "name": "encode",
+          "parameters": {
+            "codec": "jpeg",
+            "quality": 90,
+            "subsampling": "4:2:0"
+          },
+          "tool": "pillow-13.0.0 libjpeg_turbo-3.2.0"
+        }
+      ]
+    },
+    {
+      "copy_id": "checker-01-copy.fixtures-1",
+      "file": "checker-01-copy.fixtures-1.jpg",
+      "sha256": "ce8f2956eecfa90b8c8cbaf4f1e05572ccd0c20fc32b8eedeff71432f613851e",
+      "original_id": "checker-01-copy",
+      "original_sha256": "a0aeac4d037ccdb1c912a1c716f74d704766439b82abd398eb157f7d06cb02e5",
+      "export_path": "f2866b9421f13b719ed4a5bf0a66bd170af39ff93b926b1bf0f2f2e08085475f",
+      "channel": "visual",
+      "provenance": {
+        "manifest_state": "not_checked",
+        "validator_version": null
+      },
+      "steps": [
+        {
+          "name": "decode",
+          "parameters": {
+            "format": "PPM",
+            "mode": "L",
+            "width": 16,
+            "height": 16
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "orient",
+          "parameters": {
+            "orientation": 1
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "convert",
+          "parameters": {
+            "mode": "RGB",
+            "bits": 8,
+            "background": null
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "resample",
+          "parameters": {
+            "method": "lanczos",
+            "width": 12,
+            "height": 12
+          },
+          "tool": "pillow-13.0.0"
+        },
+        {
+          "name": "encode",
+          "parameters": {
+            "codec": "jpeg",
+            "quality": 90,
+            "subsampling": "4:2:0"
+          },
+          "tool": "pillow-13.0.0 libjpeg_turbo-3.2.0"
+        }
+      ]
+    },
+    {
+      "copy_id": "dots-01.fixtures-1",
+      "file": "dots-01.fixtures-1.jpg",
+      "sha256": "6df03ce679ee525af7dc7e7576741982fb7ec6228a6d96141a52ffb9cb284b7e",
+      "original_id": "dots-01",
+      "original_sha256": "1fd97dda503abc0aa46d475c4bca2860c431322885e152a0a08e1cc86f58f699",
+      "export_path": "f2866b9421f13b719ed4a5bf0a66bd170af39ff93b926b1bf0f2f2e08085475f",
+      "channel": "visual",
+      "provenance": {
+        "manifest_state": "not_checked",
+        "validator_version": null
+      },
+      "steps": [
+        {
+          "name": "decode",
+          "parameters": {
+            "format": "PPM",
+            "mode": "L",
+            "width": 16,
+            "height": 16
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "orient",
+          "parameters": {
+            "orientation": 1
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "convert",
+          "parameters": {
+            "mode": "RGB",
+            "bits": 8,
+            "background": null
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "resample",
+          "parameters": {
+            "method": "lanczos",
+            "width": 12,
+            "height": 12
+          },
+          "tool": "pillow-13.0.0"
+        },
+        {
+          "name": "encode",
+          "parameters": {
+            "codec": "jpeg",
+            "quality": 90,
+            "subsampling": "4:2:0"
+          },
+          "tool": "pillow-13.0.0 libjpeg_turbo-3.2.0"
+        }
+      ]
+    },
+    {
+      "copy_id": "gradient-01.fixtures-1",
+      "file": "gradient-01.fixtures-1.jpg",
+      "sha256": "1d7aece2ba16afb313dc77dfce75f6cdfff31aa04575ae83e025bb78c7893aba",
+      "original_id": "gradient-01",
+      "original_sha256": "b3fe681c552cb48db5776e9f628ce09ae482775bd487a3a401a115e3c310e44c",
+      "export_path": "f2866b9421f13b719ed4a5bf0a66bd170af39ff93b926b1bf0f2f2e08085475f",
+      "channel": "visual",
+      "provenance": {
+        "manifest_state": "not_checked",
+        "validator_version": null
+      },
+      "steps": [
+        {
+          "name": "decode",
+          "parameters": {
+            "format": "PPM",
+            "mode": "L",
+            "width": 16,
+            "height": 16
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "orient",
+          "parameters": {
+            "orientation": 1
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "convert",
+          "parameters": {
+            "mode": "RGB",
+            "bits": 8,
+            "background": null
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "resample",
+          "parameters": {
+            "method": "lanczos",
+            "width": 12,
+            "height": 12
+          },
+          "tool": "pillow-13.0.0"
+        },
+        {
+          "name": "encode",
+          "parameters": {
+            "codec": "jpeg",
+            "quality": 90,
+            "subsampling": "4:2:0"
+          },
+          "tool": "pillow-13.0.0 libjpeg_turbo-3.2.0"
+        }
+      ]
+    },
+    {
+      "copy_id": "gradient-01-copy.fixtures-1",
+      "file": "gradient-01-copy.fixtures-1.jpg",
+      "sha256": "6f92e23618d9176d82ab27ba876a9b9210a4d5150f0063cd749837566555878a",
+      "original_id": "gradient-01-copy",
+      "original_sha256": "eb598564f3716c4eecdb35cfbb47cd00eec10078f304d22b4925e880874ca2f2",
+      "export_path": "f2866b9421f13b719ed4a5bf0a66bd170af39ff93b926b1bf0f2f2e08085475f",
+      "channel": "visual",
+      "provenance": {
+        "manifest_state": "not_checked",
+        "validator_version": null
+      },
+      "steps": [
+        {
+          "name": "decode",
+          "parameters": {
+            "format": "PPM",
+            "mode": "L",
+            "width": 16,
+            "height": 16
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "orient",
+          "parameters": {
+            "orientation": 1
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "convert",
+          "parameters": {
+            "mode": "RGB",
+            "bits": 8,
+            "background": null
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "resample",
+          "parameters": {
+            "method": "lanczos",
+            "width": 12,
+            "height": 12
+          },
+          "tool": "pillow-13.0.0"
+        },
+        {
+          "name": "encode",
+          "parameters": {
+            "codec": "jpeg",
+            "quality": 90,
+            "subsampling": "4:2:0"
+          },
+          "tool": "pillow-13.0.0 libjpeg_turbo-3.2.0"
+        }
+      ]
+    },
+    {
+      "copy_id": "gradient-01-edit.fixtures-1",
+      "file": "gradient-01-edit.fixtures-1.jpg",
+      "sha256": "cf877d77e3f9628a5c8b76b5fcc5c484d191d1171a22123927c8f3217a076dd0",
+      "original_id": "gradient-01-edit",
+      "original_sha256": "1542172eea5f2d4b67b177ba3ddbf5a3c8b93e38587c3002d159ed1f757f6c62",
+      "export_path": "f2866b9421f13b719ed4a5bf0a66bd170af39ff93b926b1bf0f2f2e08085475f",
+      "channel": "visual",
+      "provenance": {
+        "manifest_state": "not_checked",
+        "validator_version": null
+      },
+      "steps": [
+        {
+          "name": "decode",
+          "parameters": {
+            "format": "PPM",
+            "mode": "L",
+            "width": 16,
+            "height": 16
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "orient",
+          "parameters": {
+            "orientation": 1
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "convert",
+          "parameters": {
+            "mode": "RGB",
+            "bits": 8,
+            "background": null
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "resample",
+          "parameters": {
+            "method": "lanczos",
+            "width": 12,
+            "height": 12
+          },
+          "tool": "pillow-13.0.0"
+        },
+        {
+          "name": "encode",
+          "parameters": {
+            "codec": "jpeg",
+            "quality": 90,
+            "subsampling": "4:2:0"
+          },
+          "tool": "pillow-13.0.0 libjpeg_turbo-3.2.0"
+        }
+      ]
+    },
+    {
+      "copy_id": "rings-01.fixtures-1",
+      "file": "rings-01.fixtures-1.jpg",
+      "sha256": "c8c565f923dee9efdd55bfb86efcf9e330f647b2260f75a966eda06a93ca6c3c",
+      "original_id": "rings-01",
+      "original_sha256": "1a461c910d794282ee3ad4d70389bb007cf1a2e34d181642a80587c71b724fb0",
+      "export_path": "f2866b9421f13b719ed4a5bf0a66bd170af39ff93b926b1bf0f2f2e08085475f",
+      "channel": "visual",
+      "provenance": {
+        "manifest_state": "not_checked",
+        "validator_version": null
+      },
+      "steps": [
+        {
+          "name": "decode",
+          "parameters": {
+            "format": "PPM",
+            "mode": "L",
+            "width": 16,
+            "height": 16
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "orient",
+          "parameters": {
+            "orientation": 1
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "convert",
+          "parameters": {
+            "mode": "RGB",
+            "bits": 8,
+            "background": null
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "resample",
+          "parameters": {
+            "method": "lanczos",
+            "width": 12,
+            "height": 12
+          },
+          "tool": "pillow-13.0.0"
+        },
+        {
+          "name": "encode",
+          "parameters": {
+            "codec": "jpeg",
+            "quality": 90,
+            "subsampling": "4:2:0"
+          },
+          "tool": "pillow-13.0.0 libjpeg_turbo-3.2.0"
+        }
+      ]
+    },
+    {
+      "copy_id": "rings-02.fixtures-1",
+      "file": "rings-02.fixtures-1.jpg",
+      "sha256": "be9768443554f0370cc5772a47ae7e69ced21a55c92a66456dde8bc64f0e372a",
+      "original_id": "rings-02",
+      "original_sha256": "d636b2507633c080214df5a5eacfcd3d294861fde931c4884429a5e90cf40e8b",
+      "export_path": "f2866b9421f13b719ed4a5bf0a66bd170af39ff93b926b1bf0f2f2e08085475f",
+      "channel": "visual",
+      "provenance": {
+        "manifest_state": "not_checked",
+        "validator_version": null
+      },
+      "steps": [
+        {
+          "name": "decode",
+          "parameters": {
+            "format": "PPM",
+            "mode": "L",
+            "width": 16,
+            "height": 16
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "orient",
+          "parameters": {
+            "orientation": 1
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "convert",
+          "parameters": {
+            "mode": "RGB",
+            "bits": 8,
+            "background": null
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "resample",
+          "parameters": {
+            "method": "lanczos",
+            "width": 12,
+            "height": 12
+          },
+          "tool": "pillow-13.0.0"
+        },
+        {
+          "name": "encode",
+          "parameters": {
+            "codec": "jpeg",
+            "quality": 90,
+            "subsampling": "4:2:0"
+          },
+          "tool": "pillow-13.0.0 libjpeg_turbo-3.2.0"
+        }
+      ]
+    },
+    {
+      "copy_id": "rings-02-copy.fixtures-1",
+      "file": "rings-02-copy.fixtures-1.jpg",
+      "sha256": "86e901f4b4b7fc54acdbd673e715600e931cd6ef50af8a72112af2c7dfb8f37d",
+      "original_id": "rings-02-copy",
+      "original_sha256": "436d4ce5c51b85279a4b7696d619053b9ae66c4ffeb8af5f6596a41fd7cba20e",
+      "export_path": "f2866b9421f13b719ed4a5bf0a66bd170af39ff93b926b1bf0f2f2e08085475f",
+      "channel": "visual",
+      "provenance": {
+        "manifest_state": "not_checked",
+        "validator_version": null
+      },
+      "steps": [
+        {
+          "name": "decode",
+          "parameters": {
+            "format": "PPM",
+            "mode": "L",
+            "width": 16,
+            "height": 16
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "orient",
+          "parameters": {
+            "orientation": 1
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "convert",
+          "parameters": {
+            "mode": "RGB",
+            "bits": 8,
+            "background": null
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "resample",
+          "parameters": {
+            "method": "lanczos",
+            "width": 12,
+            "height": 12
+          },
+          "tool": "pillow-13.0.0"
+        },
+        {
+          "name": "encode",
+          "parameters": {
+            "codec": "jpeg",
+            "quality": 90,
+            "subsampling": "4:2:0"
+          },
+          "tool": "pillow-13.0.0 libjpeg_turbo-3.2.0"
+        }
+      ]
+    },
+    {
+      "copy_id": "stripes-01.fixtures-1",
+      "file": "stripes-01.fixtures-1.jpg",
+      "sha256": "4ddc10f3bbc995d1392803b5d7763e1d2d47d2da49801bbd4eaee1bb52cb2729",
+      "original_id": "stripes-01",
+      "original_sha256": "4dc6a2c81a2781efdf2ede76581ae23de0f2e7b064a0de9e7e595dcaf1ca34f1",
+      "export_path": "f2866b9421f13b719ed4a5bf0a66bd170af39ff93b926b1bf0f2f2e08085475f",
+      "channel": "visual",
+      "provenance": {
+        "manifest_state": "not_checked",
+        "validator_version": null
+      },
+      "steps": [
+        {
+          "name": "decode",
+          "parameters": {
+            "format": "PPM",
+            "mode": "L",
+            "width": 16,
+            "height": 16
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "orient",
+          "parameters": {
+            "orientation": 1
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "convert",
+          "parameters": {
+            "mode": "RGB",
+            "bits": 8,
+            "background": null
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "resample",
+          "parameters": {
+            "method": "lanczos",
+            "width": 12,
+            "height": 12
+          },
+          "tool": "pillow-13.0.0"
+        },
+        {
+          "name": "encode",
+          "parameters": {
+            "codec": "jpeg",
+            "quality": 90,
+            "subsampling": "4:2:0"
+          },
+          "tool": "pillow-13.0.0 libjpeg_turbo-3.2.0"
+        }
+      ]
+    },
+    {
+      "copy_id": "stripes-dots-blend.fixtures-1",
+      "file": "stripes-dots-blend.fixtures-1.jpg",
+      "sha256": "a93b7821c5cdc66153860bda7528050261c8b7a9f5ecd05cd577fa3b23ade92d",
+      "original_id": "stripes-dots-blend",
+      "original_sha256": "2a8287e2f7917b00972d70c3ffdc07f31dca7586add722fb45347f9f83ee6c8a",
+      "export_path": "f2866b9421f13b719ed4a5bf0a66bd170af39ff93b926b1bf0f2f2e08085475f",
+      "channel": "visual",
+      "provenance": {
+        "manifest_state": "not_checked",
+        "validator_version": null
+      },
+      "steps": [
+        {
+          "name": "decode",
+          "parameters": {
+            "format": "PPM",
+            "mode": "L",
+            "width": 16,
+            "height": 16
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "orient",
+          "parameters": {
+            "orientation": 1
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "convert",
+          "parameters": {
+            "mode": "RGB",
+            "bits": 8,
+            "background": null
+          },
+          "tool": "isolated-1 pillow-13.0.0"
+        },
+        {
+          "name": "resample",
+          "parameters": {
+            "method": "lanczos",
+            "width": 12,
+            "height": 12
+          },
+          "tool": "pillow-13.0.0"
+        },
+        {
+          "name": "encode",
+          "parameters": {
+            "codec": "jpeg",
+            "quality": 90,
+            "subsampling": "4:2:0"
+          },
+          "tool": "pillow-13.0.0 libjpeg_turbo-3.2.0"
+        }
+      ]
+    }
+  ],
+  "failures": {}
+}

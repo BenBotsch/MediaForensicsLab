@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from mediaforensicslab.domain.asset import Asset, Decoding
+from mediaforensicslab.domain.asset import Asset, Decoding, Picture, Sound
 
 
 class Decoder(Protocol):
@@ -21,5 +21,15 @@ class Decoder(Protocol):
         Raises:
             DecodeError: If the file is not decoded for any reason.
             ValueError: If the length is not positive.
+        """
+        ...
+
+    def content(self, asset: Asset, path: str) -> Picture | Sound:
+        """Decode a file and return its pixels or samples with the steps that led to them.
+
+        The same rules as for `windows` apply.
+
+        Raises:
+            DecodeError: If the file is not decoded for any reason.
         """
         ...

@@ -1,7 +1,8 @@
 """Worker that decodes one untrusted file from standard input.
 
 The process gives up its rights before it reads the first byte. It writes one JSON object
-with the result or the reason of a failure and never sends pixels or samples.
+with the result or the reason of a failure. Raw pixels or samples follow after a line break
+only if the caller asks for them.
 """
 
 import ctypes
@@ -207,24 +208,30 @@ def deny_events() -> None:
     sys.addaudithook(hook)
 
 
-def decode(content: bytes, pixels: int, samples: int) -> dict[str, object]:
+def decode(
+    content: bytes, pixels: int, samples: int, full: bool = False
+) -> tuple[dict[str, object], bytes]:
     """Decode a file completely and return its length.
+
+    With `full`, the result also describes the content and contains its pixels or samples.
 
     Raises:
         FailureError: If the format is not supported or a limit is exceeded.
     """
     if content.startswith(b"\x89PNG\r\n\x1a\n"):
-        return _picture(PngImagePlugin.PngImageFile, content, pixels)
+        return _picture(PngImagePlugin.PngImageFile, content, pixels, full)
     if content.startswith(b"\xff\xd8\xff"):
-        return _picture(JpegImagePlugin.JpegImageFile, content, pixels)
+        return _picture(JpegImagePlugin.JpegImageFile, content, pixels, full)
     if content[:2] in {b"P2", b"P3", b"P5", b"P6"}:
-        return _picture(PpmImagePlugin.PpmImageFile, content, pixels)
+        return _picture(PpmImagePlugin.PpmImageFile, content, pixels, full)
     if content.startswith(b"RIFF") and content[8:12] == b"WAVE":
-        return _sound(content, samples)
+        return _sound(content, samples, full)
     raise FailureError("unsupported", "format")
 
 
-def _picture(kind: type[Image.Image], content: bytes, pixels: int) -> dict[str, object]:
+def _picture(
+    kind: type[Image.Image], content: bytes, pixels: int, full: bool
+) -> tuple[dict[str, object], bytes]:
     # The class is called directly, so no other format of Pillow can be reached.
     with kind(io.BytesIO(content)) as image:  # type: ignore[call-arg]
         if image.width * image.height > pixels:
@@ -232,48 +239,109 @@ def _picture(kind: type[Image.Image], content: bytes, pixels: int) -> dict[str, 
         if getattr(image, "n_frames", 1) != 1:
             raise FailureError("limit", "frames")
         image.load()
+        details, data = _pixels(image) if full else ({}, b"")
+        library = _LIBRARIES.get(str(image.format), "")
     return {
         "channel": "visual",
         "duration_ms": 1,
         "sample_rate": None,
-        "decode_revision": f"{REVISION} pillow-{PIL.__version__} {_LIBRARIES}",
+        "decode_revision": f"{REVISION} pillow-{PIL.__version__}{library}",
+        **details,
+    }, data
+
+
+def _pixels(image: Image.Image) -> tuple[dict[str, object], bytes]:
+    """Return an upright picture with 8 bits for red, green and blue on a white background."""
+    if image.mode.startswith(("I", "F")):
+        # Pillow would cut off the values instead of scaling them.
+        raise FailureError("unsupported", "bit depth")
+    details: dict[str, object] = {
+        "format": image.format,
+        "mode": image.mode,
+        "source_width": image.width,
+        "source_height": image.height,
+        "background": None,
     }
+    orientation = _orientation(image)
+    if image.has_transparency_data:
+        details["background"] = "white"
+        layer = image.convert("RGBA")
+        result = Image.new("RGB", image.size, (255, 255, 255))
+        result.paste(layer, mask=layer)
+        del layer
+    else:
+        result = image.convert("RGB")
+    if orientation in _UPRIGHT:
+        result = result.transpose(_UPRIGHT[orientation])
+    size = {"orientation": orientation, "width": result.width, "height": result.height}
+    return details | size, result.tobytes()
 
 
-def _sound(content: bytes, samples: int) -> dict[str, object]:
+def _orientation(image: Image.Image) -> int:
+    """Return the orientation from the metadata. Unreadable metadata count as upright."""
+    try:
+        value = image.getexif().get(0x0112)
+    except MemoryError:
+        raise
+    except Exception:
+        return 1
+    return value if type(value) is int and value in _UPRIGHT else 1
+
+
+_UPRIGHT = {
+    2: Image.Transpose.FLIP_LEFT_RIGHT,
+    3: Image.Transpose.ROTATE_180,
+    4: Image.Transpose.FLIP_TOP_BOTTOM,
+    5: Image.Transpose.TRANSPOSE,
+    6: Image.Transpose.ROTATE_270,
+    7: Image.Transpose.TRANSVERSE,
+    8: Image.Transpose.ROTATE_90,
+}
+
+
+def _sound(content: bytes, samples: int, full: bool) -> tuple[dict[str, object], bytes]:
     with wave.open(io.BytesIO(content)) as file:
         frames, rate, channels = file.getnframes(), file.getframerate(), file.getnchannels()
         if frames * channels > samples:
             raise FailureError("limit", "samples")
-        if len(file.readframes(frames)) != frames * channels * file.getsampwidth():
+        width = file.getsampwidth()
+        data = file.readframes(frames)
+        if len(data) != frames * channels * width:
             raise FailureError("damaged", "missing samples")
     duration = frames * 1000 // rate
     if not duration:
         raise FailureError("damaged", "shorter than one millisecond")
+    if width not in {1, 2, 3, 4} and full:
+        raise FailureError("unsupported", "bit depth")
+    details = {"format": "WAV", "channels": channels, "bits": 8 * width, "frames": frames}
     return {
         "channel": "audio",
         "duration_ms": duration,
         "sample_rate": rate,
         "decode_revision": f"{REVISION} python-{platform.python_version()}",
-    }
+        **(details if full else {}),
+    }, data if full else b""
 
 
 # Read before the lock, because the lookup imports modules.
-_LIBRARIES = " ".join(
-    f"{name}-{features.version(name) or 'unknown'}" for name in ("libjpeg_turbo", "zlib")
-)
+# Only the library that a format uses, because the version of zlib depends on the system.
+_LIBRARIES = {
+    kind: f" {name}-{features.version(name) or 'unknown'}"
+    for kind, name in (("JPEG", "libjpeg_turbo"), ("PNG", "zlib"))
+}
 
 
 def main() -> None:
     """Decode standard input within the limits from the command line."""
-    memory, cpu, pixels, samples = map(int, sys.argv[1:])
+    memory, cpu, pixels, samples, full = map(int, sys.argv[1:])
     # Printing a warning would open a source file, which the lock refuses.
     warnings.simplefilter("ignore")
     # A failure here ends the process, because it says nothing about the file.
     lock_down(memory, cpu)
     reply: dict[str, object]
+    data = b""
     try:
-        reply = decode(sys.stdin.buffer.read(), pixels, samples)
+        reply, data = decode(sys.stdin.buffer.read(), pixels, samples, bool(full))
     except FailureError as error:
         reply = {"reason": error.reason, "detail": error.detail}
     except MemoryError:
@@ -283,8 +351,9 @@ def main() -> None:
     except Exception as error:
         # Only the type, because the message may quote the file.
         reply = {"reason": "damaged", "detail": type(error).__name__}
-    sys.stdout.write(json.dumps(reply))
-    sys.stdout.flush()
+    sys.stdout.buffer.write(json.dumps(reply).encode() + b"\n")
+    sys.stdout.buffer.write(data)
+    sys.stdout.buffer.flush()
     os._exit(0)
 
 

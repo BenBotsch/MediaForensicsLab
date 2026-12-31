@@ -9,7 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_fixtures import MEDIA, build, check_files  # noqa: E402
+from build_fixtures import COPIES, MEDIA, build, build_copies, check_files  # noqa: E402
 
 from mediaforensicslab.domain.asset import Inventory  # noqa: E402
 
@@ -27,7 +27,16 @@ def media(tmp_path: Path) -> Path:
 def test_committed_files_are_current(inventory: Inventory) -> None:
     check_files(inventory, ROOT / MEDIA)
     for path, content in build(inventory).items():
-        assert (ROOT / path).read_text(encoding="utf-8") == content
+        assert (ROOT / path).read_bytes() == content
+
+
+def test_committed_copies_are_current(inventory: Inventory) -> None:
+    files = build_copies(inventory, ROOT / MEDIA)
+    assert len(files) == len(inventory.usable) + 1
+    for path, content in files.items():
+        assert (ROOT / path).read_bytes() == content
+    present = {path.name for path in (ROOT / COPIES).iterdir()}
+    assert present == {path.name for path in files} | {"README.md"}
 
 
 def test_changed_file_is_detected(inventory: Inventory, media: Path) -> None:
