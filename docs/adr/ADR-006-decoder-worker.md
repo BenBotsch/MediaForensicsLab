@@ -1,6 +1,6 @@
 # ADR-006 Formats and isolation of the decoder
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -39,4 +39,4 @@ A second picture that a JPEG file carries behind the first one, as some phones s
 
 ## Origin
 
-The maintainer chose the formats and the audit hook for Windows on 2026-12-31. The other details were chosen during MF-01-02 and are not confirmed yet.
+The maintainer chose the formats and the audit hook for Windows on 2026-12-31. The other details were chosen during MF-01-02, and the maintainer confirmed them on the same day.

@@ -71,3 +71,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: A one-time probe on Windows with 600 randomly damaged files ended in 274 decoded files and 326 controlled errors. Two JPEG files and one PNG file with 50 million pixels were decoded with the default limits. The script is not part of the repository, so these numbers are no published result.
 - 2026-12-31: Known limits. The audit hook does not stop native code on Windows. The caller has to pass only media that the inventory does not block. The worker returns the length and no pixels or samples, so the features that need content must extend the reply.
 - 2026-12-31: No change in ResearchKit is needed. Model card, baseline and migration do not apply, because there is no model and no earlier version.
+- 2026-12-31: The maintainer accepted ADR-006. The CI run is still open.
