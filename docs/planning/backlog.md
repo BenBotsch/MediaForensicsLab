@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of MediaForensicsLab. The feature files contain scope, acceptance criteria and tests. The first feature is [MF-01-04](features/MF-01-04-package-scaffold.md), which is ready. [MF-01-01](features/MF-01-01-origin-groups.md) follows it.
+This file lists all features of MediaForensicsLab. The feature files contain scope, acceptance criteria and tests. The first feature is [MF-01-04](features/MF-01-04-package-scaffold.md), which waits for its first CI run. [MF-01-01](features/MF-01-01-origin-groups.md) follows it.
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. The order within an epic follows the dependencies. Dependencies between features are binding, those between epics give orientation. The [roadmap](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/roadmap.md) shows the order across all repositories.
 
@@ -13,7 +13,7 @@ Accept only media with documented rights and keep all derivatives of one origina
 | [MF-01-01](features/MF-01-01-origin-groups.md) | Rights, origin and group manifest | planned | p1 | MF-01-04, RK-01-06 |
 | [MF-01-02](features/MF-01-02-isolated-decoder.md) | Isolated decoder with resource limits | planned | p1 | MF-01-01 |
 | [MF-01-03](features/MF-01-03-transformation-history.md) | Normalised copies with transformation history | planned | p1 | MF-01-02, RK-02-06 |
-| [MF-01-04](features/MF-01-04-package-scaffold.md) | Package scaffold with CI on Windows and Linux | ready | p1 | none |
+| [MF-01-04](features/MF-01-04-package-scaffold.md) | Package scaffold with CI on Windows and Linux | review | p1 | none |
 
 ## [MF-02](epics/MF-02-image-and-audio-baselines.md) Image and audio baselines
 

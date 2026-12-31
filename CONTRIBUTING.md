@@ -8,8 +8,12 @@
 4. Run the checks.
 
 ```sh
-python scripts/validate_planning.py
-python -m unittest discover -s tests
+uv sync --frozen
+uv run --frozen ruff check .
+uv run --frozen ruff format --check .
+uv run --frozen mypy
+uv run --frozen pytest
+uv run --frozen python scripts/validate_planning.py
 ```
 
-The checks need Python 3.12 and no further packages. CI runs them on Ubuntu. Windows joins with the first package.
+The checks need [uv](https://docs.astral.sh/uv/), which installs the locked tools. They need no GPU and no private key. CI runs them on Ubuntu and Windows, audits the locked packages and tests the wheel in a fresh environment.

@@ -28,7 +28,7 @@ A folder is created by the feature that fills it.
 
 | Content | Place |
 |---|---|
-| Application code | `src/`, created by MF-01 |
+| Application code | `src/mediaforensicslab/` |
 | Frozen protocols | `protocols/<task>/v1/` |
 | Data manifests and constructed cases | `data/` |
 | Research notes and findings | `research/` |
@@ -44,8 +44,12 @@ Code, documentation and commit messages are in English. Prose uses complete sent
 ## Checks before each commit
 
 ```sh
-python scripts/validate_planning.py
-python -m unittest discover -s tests
+uv sync --frozen
+uv run --frozen ruff check .
+uv run --frozen ruff format --check .
+uv run --frozen mypy
+uv run --frozen pytest
+uv run --frozen python scripts/validate_planning.py
 ```
 
 Also run `git status` and `git diff --check` and read the complete diff.
