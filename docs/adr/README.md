@@ -4,6 +4,6 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 
 | Record | Title | Status |
 |---|---|---|
-| [ADR-001](ADR-001-separate-statements.md) | Separate statements instead of a fake score | proposed |
-| [ADR-002](ADR-002-isolated-decoder.md) | Isolated decoder from the start | proposed |
-| [ADR-003](ADR-003-threshold-from-validation.md) | Threshold from validation data | proposed |
+| [ADR-001](ADR-001-separate-statements.md) | Separate statements instead of a fake score | accepted |
+| [ADR-002](ADR-002-isolated-decoder.md) | Isolated decoder from the start | accepted |
+| [ADR-003](ADR-003-threshold-from-validation.md) | Threshold from validation data | accepted |

@@ -23,7 +23,7 @@ Document each original and its derivatives before anything is decoded.
 - Rights and origin per original
 - Connected components over original, identity and derivatives
 - Existing authorised group IDs only
-- `Asset` record with sha256, source, rights_ref, parent_ids, origin_cluster and duration_ms
+- `Asset` record with sha256, source, rights_ref, parent_ids and origin_cluster
 
 ## Not in scope
 
@@ -63,3 +63,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Scope extended from sections 2 and 7 of the lab guide.
 - 2026-12-31: MF-01-04 added as a dependency, and the evidence of the proposed first issue added to the artifacts.
+- 2026-12-31: The maintainer chose `protocols/detection/v1/` and the field `origin_cluster`. The duration moved to MF-01-02, because an asset is documented before it is decoded.

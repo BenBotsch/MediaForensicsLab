@@ -24,6 +24,7 @@ Treat each file as untrusted from the start.
 - Limits for CPU, memory, runtime, pixels, frames, size and paths
 - List of supported formats
 - Port `Decoder.windows` that yields `Window` records with asset_id, channel, start_ms, end_ms, sample_rate and decode_revision
+- `Decoding` record with asset_id, duration_ms and decode_revision
 
 ## Not in scope
 
@@ -61,3 +62,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Scope, acceptance and tests extended from sections 2, 3 and 7 of the lab guide.
+- 2026-12-31: `duration_ms` moved here from the `Asset` record of MF-01-01 by decision of the maintainer.

@@ -30,7 +30,8 @@ The arrows show dependencies. The domain stays independent of interface, databas
 
 | Record | Fields | Invariant |
 |---|---|---|
-| Asset | sha256, source, rights_ref, parent_ids, origin_cluster, duration_ms | All derivatives stay in the same partition |
+| Asset | sha256, source, rights_ref, parent_ids, origin_cluster | All derivatives stay in the same partition |
+| Decoding | asset_id, duration_ms, decode_revision | The duration belongs to one decoder revision |
 | Window | asset_id, channel, start_ms, end_ms, sample_rate, decode_revision | Half-open bounds within the decoded length |
 | Signal | window_id, detector_rev, raw_score, quality, abstention_reason | Not evaluable is a state of its own |
 | Calibration | channel_set, dev_split, calibrator_digest, frozen_threshold | No adjustment on test sources |
@@ -50,7 +51,7 @@ MediaForensicsLab/
     ports/
     adapters/{ffmpeg/,c2pa_sdk/,audio_encoder/,vision_encoder/}
     bootstrap/
-  protocols/forensics.transfer/v1/{protocol.yaml,metrics.yaml,splits.json}
+  protocols/detection/v1/{protocol.yaml,metrics.yaml,splits.json}
   data/{manifests/,fixtures/}
   research/{papers/,hypotheses/,ablations/,findings/}
   tests/{unit/,contracts/,integration/,regression/,e2e/}

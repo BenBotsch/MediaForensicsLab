@@ -1,6 +1,6 @@
 # ADR-001 Separate statements instead of a fake score
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ The interface has no overall fake score. Abstention with a reason is a regular r
 
 ## Origin
 
-The decision was derived from the guide. The maintainer has not confirmed it yet.
+The decision was derived from the guide. The maintainer accepted it on 2026-12-31.

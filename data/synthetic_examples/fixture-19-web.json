@@ -1,6 +1,6 @@
 {
   "asset_id": "fixture-19-web",
-  "origin_group": "fixture-19",
+  "origin_cluster": "fixture-19",
   "modality": ["video", "audio"],
   "provenance": {"manifest": "absent", "trust": "unknown"},
   "signals": [

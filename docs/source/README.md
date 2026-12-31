@@ -36,9 +36,16 @@ The maintainer has not decided these points yet. The feature that is affected fi
 
 | Topic | Lab guide | Current repository | First affected |
 |---|---|---|---|
-| Protocol folder | `protocols/forensics.transfer/v1/` | `protocols/detection/v1/` | MF-01-01 |
-| Group field | `origin_cluster` in records and study plan, `origin_group` in the example report | `origin_group` in `fixture-19-web.json` | MF-01-01 |
-| Duration of an asset | `duration_ms` is a field of `Asset` | MF-01-01 documents an asset before anything is decoded | MF-01-01 |
 | Fixtures | `data/fixtures/` | `data/synthetic_examples/` | MF-01-03 |
 | Adapters | `adapters/ffmpeg/`, `adapters/c2pa_sdk/` | `adapters/decoder.py`, `adapters/c2pa.py` | MF-01-02 |
 | Strategies | Adapters and entry points | `plugins/baseline/`, `plugins/candidate/` | MF-02-01 |
+
+## Settled differences
+
+The maintainer decided these points on 2026-12-31. The archived guides keep their original wording.
+
+| Topic | Lab guide | Decision |
+|---|---|---|
+| Protocol folder | `protocols/forensics.transfer/v1/` | `protocols/detection/v1/`, which follows the rule `protocols/<task>/v1/` |
+| Group field | `origin_cluster` in records and study plan, `origin_group` in the example report | `origin_cluster` everywhere, because a group covers originals, identities and derivatives |
+| Duration of an asset | `duration_ms` is a field of `Asset` | `duration_ms` belongs to the result of the decoder in MF-01-02, because it depends on the decoder revision |

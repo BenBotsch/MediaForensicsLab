@@ -1,6 +1,6 @@
 # ADR-003 Threshold from validation data
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ The reached rate may differ from the target. Rare false alarms need large indepe
 
 ## Origin
 
-The decision was derived from the guide. The maintainer has not confirmed it yet.
+The decision was derived from the guide. The maintainer accepted it on 2026-12-31.

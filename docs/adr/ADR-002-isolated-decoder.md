@@ -1,6 +1,6 @@
 # ADR-002 Isolated decoder from the start
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ The first epic is larger than in the other labs. A damaged file ends in a contro
 
 ## Origin
 
-The decision was derived from the guide. The maintainer has not confirmed it yet.
+The decision was derived from the guide. The maintainer accepted it on 2026-12-31.
