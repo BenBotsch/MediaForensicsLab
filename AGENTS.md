@@ -5,10 +5,10 @@ Read [docs/README.md](docs/README.md) and the feature you work on before you cha
 ## Working on a feature
 
 1. Read the feature, the public contracts it touches and these rules.
-2. Turn the acceptance criteria into tests.
+2. Turn the acceptance criteria into tests. Start with a failing edge case.
 3. Change only the affected adapter or use case. The scope of a feature is not extended silently.
 4. Never change reference labels, metric definitions or holdout thresholds to improve a result.
-5. Record the diff, the executed tests, measured values, negative findings and known limits in the history of the feature.
+5. Record the diff, the executed tests, measured values, negative findings, known limits and effects on ResearchKit in the history of the feature. A pull request names them as well.
 6. Write a new assumption about the domain as an ADR with the status `proposed`.
 
 ## Rules of this repository

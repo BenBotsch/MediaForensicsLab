@@ -66,6 +66,8 @@ tau = fit_threshold([0.2, 0.3, 0.3, 0.9], 0.25)
 assert report([0, 0, 1, 1], [0.2, 0.4, 0.8, 0.3], tau) == {"fpr": 0.5, "tpr": 0.5}
 ```
 
+The example runs under Python 3.12. Copy it into a file `demo.py` and call `python demo.py`, which prints nothing when the assertion holds.
+
 The test shows a higher false positive rate on new data on purpose. The functions process evaluable media with complete labels only, so rejected and failed files are counted separately in the overall report. The threshold is stored with full precision, because rounding it down can change the result for identical scores.
 
 ## Base rate

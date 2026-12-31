@@ -30,9 +30,10 @@ No biometric identification of strangers and no automatic retrieval of reference
 
 | Feature | Title | Depends on |
 |---|---|---|
-| [MF-01-01](../features/MF-01-01-origin-groups.md) | Rights, origin and group manifest | [RK-01-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-01-06-schema-export-and-compatibility.md) |
+| [MF-01-01](../features/MF-01-01-origin-groups.md) | Rights, origin and group manifest | [MF-01-04](../features/MF-01-04-package-scaffold.md), [RK-01-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-01-06-schema-export-and-compatibility.md) |
 | [MF-01-02](../features/MF-01-02-isolated-decoder.md) | Isolated decoder with resource limits | [MF-01-01](../features/MF-01-01-origin-groups.md) |
 | [MF-01-03](../features/MF-01-03-transformation-history.md) | Normalised copies with transformation history | [MF-01-02](../features/MF-01-02-isolated-decoder.md), [RK-02-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-02-06-cli.md) |
+| [MF-01-04](../features/MF-01-04-package-scaffold.md) | Package scaffold with CI on Windows and Linux | none |
 
 ## Source
 

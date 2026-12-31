@@ -5,7 +5,7 @@ epic: MF-01
 status: planned
 priority: p1
 owner: unassigned
-depends_on: [RK-01-06]
+depends_on: [MF-01-04, RK-01-06]
 created_at: 2026-12-31
 updated_at: 2026-12-31
 ---
@@ -47,9 +47,11 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `data/manifests/`
 - `protocols/detection/v1/splits.json`
+- Test report, manifest of the fixtures and a list of limitations
 
 ## Depends on
 
+- [MF-01-04](MF-01-04-package-scaffold.md) Package scaffold with CI on Windows and Linux
 - [RK-01-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-01-06-schema-export-and-compatibility.md) Schema export with valid, invalid and older examples
 
 ## Source
@@ -60,3 +62,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Scope extended from sections 2 and 7 of the lab guide.
+- 2026-12-31: MF-01-04 added as a dependency, and the evidence of the proposed first issue added to the artifacts.

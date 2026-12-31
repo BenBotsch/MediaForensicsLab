@@ -33,7 +33,7 @@ The project makes no public accusation and triggers no automatic sanction. It do
 - [Architecture](docs/architecture/overview.md)
 - [Experiments](docs/research/experiments.md), [transfer study](docs/research/transfer-study.md) and [research register](docs/research/register.md)
 - [Data card](DATA_CARD.md)
-- [Backlog](docs/planning/backlog.md) with 4 epics and 16 features
+- [Backlog](docs/planning/backlog.md) with 4 epics and 20 features
 - [Decisions](docs/adr/README.md)
 - [All documents](docs/README.md)
 

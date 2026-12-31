@@ -18,6 +18,7 @@ The documents call the first one the guide and the second one the lab guide. The
 | 2 | Domain records | [Architecture](../architecture/overview.md#domain-records) |
 | 3 | Boundaries, layout, modules, ports, use of ResearchKit | [Architecture](../architecture/overview.md) |
 | 3 | Design patterns | [ResearchKit architecture](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/overview.md) |
+| 3 | Use cases, applications and workflows | [MF-01-04](../planning/features/MF-01-04-package-scaffold.md), [MF-03-05](../planning/features/MF-03-05-command-line.md), [MF-03-06](../planning/features/MF-03-06-http-api.md), [MF-04-05](../planning/features/MF-04-05-benchmark-and-release-workflows.md) |
 | 4 | Study plan `mf-pilot-001` | [Transfer study](../research/transfer-study.md#study-plan) |
 | 4 | Shared data model, metric format, API, CLI, MCP, run states, SQL | [ResearchKit data contracts](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/data-contracts.md) |
 | 5 | Fair comparison, suites, statistics, new methods | [ResearchKit benchmarks](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/benchmarking.md) |
@@ -27,7 +28,7 @@ The documents call the first one the guide and the second one the lab guide. The
 | 7 | Instructions for coding agents | [AGENTS.md](../../AGENTS.md) |
 | 7 | Definition of done, report template | [Definition of done](../planning/definition-of-done.md), [report template](../research/report-template.md) |
 
-The proposed first issue has the ID MF-01-01 and the title "Validate source groups and decoder failure states". The backlog already splits this content, and existing IDs never change. `shared_origin` is covered by `derivatives_grouped` in MF-01-01, `corrupt_asset` by `damaged_file` in MF-01-02 and `missing_manifest` by the test of the same name in MF-03-01.
+The proposed first issue has the ID MF-01-01 and the title "Validate source groups and decoder failure states". The backlog already splits this content, and existing IDs never change. `shared_origin` is covered by `derivatives_grouped` in MF-01-01, `corrupt_asset` by `damaged_file` in MF-01-02 and `missing_manifest` by the test of the same name in MF-03-01. The evidence `test_report`, `fixture_manifest` and `limitations` is listed as artifacts of MF-01-01. The proposed labels are `type:feature`, `scope:mediaforensicslab` and `priority:high`. The planning files use `p1` for this priority, and no labels were created on GitHub.
 
 ## Open differences
 
@@ -41,4 +42,3 @@ The maintainer has not decided these points yet. The feature that is affected fi
 | Fixtures | `data/fixtures/` | `data/synthetic_examples/` | MF-01-03 |
 | Adapters | `adapters/ffmpeg/`, `adapters/c2pa_sdk/` | `adapters/decoder.py`, `adapters/c2pa.py` | MF-01-02 |
 | Strategies | Adapters and entry points | `plugins/baseline/`, `plugins/candidate/` | MF-02-01 |
-| Package scaffold | `pyproject.toml`, `uv.lock` and CI on Windows and Linux | No feature owns them | MF-01-01 |

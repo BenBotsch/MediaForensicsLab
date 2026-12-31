@@ -33,7 +33,9 @@ No public accusation and no automatic sanction.
 | [MF-03-01](../features/MF-03-01-c2pa-provenance.md) | C2PA validation and trust status | [MF-01-03](../features/MF-01-03-transformation-history.md) |
 | [MF-03-02](../features/MF-03-02-calibration.md) | Calibration per channel | [MF-02-04](../features/MF-02-04-video-aggregation.md) |
 | [MF-03-03](../features/MF-03-03-late-fusion.md) | Late fusion with missingness mask | [MF-03-01](../features/MF-03-01-c2pa-provenance.md), [MF-03-02](../features/MF-03-02-calibration.md) |
-| [MF-03-04](../features/MF-03-04-three-versions-demo.md) | Demo with original, compressed copy and documented edit | [MF-03-03](../features/MF-03-03-late-fusion.md) |
+| [MF-03-04](../features/MF-03-04-three-versions-demo.md) | Demo with original, compressed copy and documented edit | [MF-03-03](../features/MF-03-03-late-fusion.md), [MF-03-05](../features/MF-03-05-command-line.md) |
+| [MF-03-05](../features/MF-03-05-command-line.md) | Use cases and command line | [MF-03-03](../features/MF-03-03-late-fusion.md), [RK-02-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-02-06-cli.md) |
+| [MF-03-06](../features/MF-03-06-http-api.md) | HTTP API for cases and reports | [MF-03-05](../features/MF-03-05-command-line.md), [RK-06-01](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-06-01-http-api.md) |
 
 ## Source
 

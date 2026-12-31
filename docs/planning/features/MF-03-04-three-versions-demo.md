@@ -5,7 +5,7 @@ epic: MF-03
 status: planned
 priority: p2
 owner: unassigned
-depends_on: [MF-03-03]
+depends_on: [MF-03-03, MF-03-05]
 created_at: 2026-12-31
 updated_at: 2026-12-31
 ---
@@ -22,7 +22,6 @@ Show source, technical editing, model signals and claim as separate statements.
 
 - Timeline with supported time windows and quality warnings
 - Expandable evidence and missing modalities
-- `Report` record with supported_channels, timestamps, decision, claim_review and reviewer
 - Timeline that links audio and image windows, with separate views for origin, model signals and support of the claim
 
 ## Not in scope
@@ -33,7 +32,6 @@ The limits of the epic apply.
 
 - [ ] Four separate statements are visible for each file
 - [ ] The demo runs on a CPU with released fixtures
-- [ ] The report makes no automatic statement about identity or intent
 - [ ] All examples are own or explicitly authorised media
 
 The [definition of done](../definition-of-done.md) applies as well.
@@ -42,7 +40,6 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `demo_smoke`
 - `separate_statements`
-- `no_identity_or_intent`
 
 ## Expected artifacts
 
@@ -52,6 +49,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## Depends on
 
 - [MF-03-03](MF-03-03-late-fusion.md) Late fusion with missingness mask
+- [MF-03-05](MF-03-05-command-line.md) Use cases and command line
 
 ## Source
 
@@ -61,3 +59,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Scope, acceptance and tests extended from sections 2 and 3 of the lab guide.
+- 2026-12-31: The `Report` record with its acceptance and test moved to MF-03-05, which is a new dependency.

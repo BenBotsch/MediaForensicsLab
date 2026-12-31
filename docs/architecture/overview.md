@@ -65,6 +65,8 @@ The layout follows the lab guide. Paths that differ from the current rules are l
 
 The lab starts with `bb-research-contracts`, `bb-research-bench` and `bb-research-testkit`. The packages for artifacts, evidence and uncertainty are optional. The lab has its own lockfile and installs published wheels instead of relative paths. A new strategy needs an approved [entry point](https://packaging.python.org/en/latest/specifications/entry-points/), an immutable ID, a version and a contract test. Nothing is imported from free user text.
 
+Shared interfaces are Python protocols with typed input and results. Until the packages of ResearchKit are released, the contracts are tried out with local test doubles. The same contract test then runs against the double and the released implementation.
+
 RemoteSensingVQA motivates a control without image content, and GraphRAGLab motivates the separate check of textual claims.
 
 ## Report format
