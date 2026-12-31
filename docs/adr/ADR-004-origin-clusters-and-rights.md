@@ -1,6 +1,6 @@
 # ADR-004 Origin clusters and blocked media
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -25,4 +25,4 @@ The check trusts the inventory. A missing relation between two files is not noti
 
 ## Origin
 
-The rules on groups and rights come from chapters 4 and 8 of the guide. The details were chosen during MF-01-01. The maintainer has not confirmed them yet.
+The rules on groups and rights come from chapters 4 and 8 of the guide. The details were chosen during MF-01-01. The maintainer confirmed them on 2026-12-31.

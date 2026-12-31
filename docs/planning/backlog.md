@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of MediaForensicsLab. The feature files contain scope, acceptance criteria and tests. [MF-01-04](features/MF-01-04-package-scaffold.md) is done. [MF-01-01](features/MF-01-01-origin-groups.md) waits for its CI run and the confirmation of two decisions.
+This file lists all features of MediaForensicsLab. The feature files contain scope, acceptance criteria and tests. [MF-01-04](features/MF-01-04-package-scaffold.md) is done. [MF-01-01](features/MF-01-01-origin-groups.md) waits for its CI run.
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. The order within an epic follows the dependencies. Dependencies between features are binding, those between epics give orientation. The [roadmap](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/roadmap.md) shows the order across all repositories.
 

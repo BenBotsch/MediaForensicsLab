@@ -1,6 +1,6 @@
 # ADR-005 Contracts of ResearchKit from a pinned commit
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ A fresh clone gets the same contracts without an account. The installation needs
 
 ## Origin
 
-The decision follows ADR-005 of LexReason. The maintainer has not confirmed it for this repository yet.
+The decision follows ADR-005 of LexReason. The maintainer confirmed it for this repository on 2026-12-31.
