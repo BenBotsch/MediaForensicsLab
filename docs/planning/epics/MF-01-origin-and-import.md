@@ -36,4 +36,4 @@ No biometric identification of strangers and no automatic retrieval of reference
 
 ## Source
 
-The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide.
+The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide. Section 7 of the [lab guide](../../source/MediaForensicsLab.md) confirms its prerequisite, deliverable and acceptance.

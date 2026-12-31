@@ -33,7 +33,8 @@ Published results of other groups are not expected results of this project.
 | [MF-04-01](../features/MF-04-01-held-out-generator.md) | Held-out generator family | [MF-03-03](../features/MF-03-03-late-fusion.md) |
 | [MF-04-02](../features/MF-04-02-external-evaluation.md) | Internal and external evaluation of one frozen model | [MF-04-01](../features/MF-04-01-held-out-generator.md) |
 | [MF-04-03](../features/MF-04-03-claim-check.md) | Independent claim check | [MF-03-04](../features/MF-03-04-three-versions-demo.md) |
+| [MF-04-04](../features/MF-04-04-separate-effects.md) | Separate effects of generator, source and compression | [MF-04-01](../features/MF-04-01-held-out-generator.md), [MF-04-02](../features/MF-04-02-external-evaluation.md) |
 
 ## Source
 
-The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide.
+The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide. Section 7 of the [lab guide](../../source/MediaForensicsLab.md) confirms its prerequisite, deliverable and acceptance.

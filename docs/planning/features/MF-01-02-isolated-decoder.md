@@ -23,6 +23,7 @@ Treat each file as untrusted from the start.
 - Separate worker without network access
 - Limits for CPU, memory, runtime, pixels, frames, size and paths
 - List of supported formats
+- Port `Decoder.windows` that yields `Window` records with asset_id, channel, start_ms, end_ms, sample_rate and decode_revision
 
 ## Not in scope
 
@@ -32,6 +33,7 @@ The limits of the epic apply.
 
 - [ ] A damaged file leads to a controlled error
 - [ ] A file that exceeds a limit is stopped and reported
+- [ ] Window bounds are half-open and lie within the decoded length
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -41,6 +43,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `oversized_file`
 - `no_network`
 - `path_traversal`
+- `window_within_source`
 
 ## Expected artifacts
 
@@ -52,8 +55,9 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Source
 
-[Chapter 8](../../source/08-mediaforensicslab.md), [chapter 11](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/11-operations.md) of the guide.
+[Chapter 8](../../source/08-mediaforensicslab.md), [chapter 11](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/11-operations.md) of the guide and [sections 2, 3 and 7](../../source/MediaForensicsLab.md) of the lab guide.
 
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Scope, acceptance and tests extended from sections 2, 3 and 7 of the lab guide.

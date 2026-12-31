@@ -23,6 +23,7 @@ Document each original and its derivatives before anything is decoded.
 - Rights and origin per original
 - Connected components over original, identity and derivatives
 - Existing authorised group IDs only
+- `Asset` record with sha256, source, rights_ref, parent_ids, origin_cluster and duration_ms
 
 ## Not in scope
 
@@ -53,8 +54,9 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Source
 
-[Chapter 4](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/04-benchmarks.md), [chapter 8](../../source/08-mediaforensicslab.md) of the guide.
+[Chapter 4](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/04-benchmarks.md), [chapter 8](../../source/08-mediaforensicslab.md) of the guide and [sections 2 and 7](../../source/MediaForensicsLab.md) of the lab guide.
 
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Scope extended from sections 2 and 7 of the lab guide.

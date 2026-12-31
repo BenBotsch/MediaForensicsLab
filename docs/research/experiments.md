@@ -23,6 +23,10 @@ The primary metric is the true positive rate at a target false positive rate tha
 
 Secondary metrics are AUPRC with class share, AUROC, equal error rate for audio, Brier score, risk-coverage, share of unfounded warnings, results per codec and language and cost per media minute. Frame level and video level are not mixed.
 
+## Transfer study
+
+The [transfer study](transfer-study.md) separates the effects of generator, source, compression and missing channels. It also defines how the threshold is chosen.
+
 ## External test
 
 [DeepfakeBench](https://github.com/SCLBD/DeepfakeBench) offers a basis for comparison. [Deepfake-Eval-2024](https://arxiv.org/abs/2503.02857) reports considerable losses under real conditions of distribution. A separate study evaluates the same frozen model internally and externally after rights and possible overlaps have been checked. The published numbers are no expected result of this project.

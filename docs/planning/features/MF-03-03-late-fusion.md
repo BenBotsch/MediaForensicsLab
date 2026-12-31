@@ -23,6 +23,9 @@ Test whether fusion beats single signals.
 - Mean of available calibrated channels as baseline
 - Logistic late fusion on out-of-fold scores
 - Cross-attention as later candidate
+- Port `Fusion.combine` with a weighted mean and a fixed list of supported channel patterns
+- Experiments M4 and M5 of the [transfer study](../../research/transfer-study.md)
+- Pilot study `mf-pilot-001` with a protocol that is frozen before the first result
 
 ## Not in scope
 
@@ -32,6 +35,9 @@ The limits of the epic apply.
 
 - [ ] A missing channel is never set to a probability of zero
 - [ ] Insufficient quality, unknown modality or strong disagreement lead to abstention with a reason
+- [ ] Without an available channel or with an unsupported pattern the fusion abstains
+- [ ] The comparison with the strongest single channel states the common subset and the end-to-end coverage
+- [ ] A fused value is not called a probability without its own calibration check
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -39,6 +45,10 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `missing_channel_masked`
 - `disagreement_abstains`
+- `no_channel_abstains`
+- `unsupported_pattern_abstains`
+- `missing_audio_silence_and_short_sequence`
+- `coverage_reported`
 
 ## Expected artifacts
 
@@ -52,8 +62,9 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Source
 
-[Chapter 8](../../source/08-mediaforensicslab.md) of the guide.
+[Chapter 8](../../source/08-mediaforensicslab.md) of the guide and [sections 2, 3 and 4](../../source/MediaForensicsLab.md) of the lab guide.
 
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Scope, acceptance and tests extended from sections 2, 3 and 4 of the lab guide.

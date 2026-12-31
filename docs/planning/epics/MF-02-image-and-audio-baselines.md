@@ -34,7 +34,8 @@ Frame level and video level are never mixed.
 | [MF-02-02](../features/MF-02-02-audio-baseline.md) | Audio baseline from cepstral features | [MF-01-03](../features/MF-01-03-transformation-history.md) |
 | [MF-02-03](../features/MF-02-03-learned-detectors.md) | Learned image and audio detectors | [MF-02-01](../features/MF-02-01-image-baseline.md), [MF-02-02](../features/MF-02-02-audio-baseline.md) |
 | [MF-02-04](../features/MF-02-04-video-aggregation.md) | Video scores with temporal aggregation | [MF-02-03](../features/MF-02-03-learned-detectors.md) |
+| [MF-02-05](../features/MF-02-05-metadata-control.md) | Control with metadata alone | [MF-01-03](../features/MF-01-03-transformation-history.md) |
 
 ## Source
 
-The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide.
+The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide. Section 7 of the [lab guide](../../source/MediaForensicsLab.md) confirms its prerequisite, deliverable and acceptance.

@@ -24,6 +24,7 @@ Measure single signals with classical methods before larger models are used.
 | [MF-02-02](features/MF-02-02-audio-baseline.md) | Audio baseline from cepstral features | planned | p1 | MF-01-03 |
 | [MF-02-03](features/MF-02-03-learned-detectors.md) | Learned image and audio detectors | planned | p1 | MF-02-01, MF-02-02 |
 | [MF-02-04](features/MF-02-04-video-aggregation.md) | Video scores with temporal aggregation | planned | p1 | MF-02-03 |
+| [MF-02-05](features/MF-02-05-metadata-control.md) | Control with metadata alone | planned | p1 | MF-01-03 |
 
 ## [MF-03](epics/MF-03-fusion-and-provenance.md) Fusion, abstention and C2PA
 
@@ -45,6 +46,7 @@ Find out whether a detector remains reliable with unknown generators.
 | [MF-04-01](features/MF-04-01-held-out-generator.md) | Held-out generator family | planned | p2 | MF-03-03 |
 | [MF-04-02](features/MF-04-02-external-evaluation.md) | Internal and external evaluation of one frozen model | planned | p2 | MF-04-01 |
 | [MF-04-03](features/MF-04-03-claim-check.md) | Independent claim check | planned | p2 | MF-03-04 |
+| [MF-04-04](features/MF-04-04-separate-effects.md) | Separate effects of generator, source and compression | planned | p2 | MF-04-01, MF-04-02 |
 
 ## Dependencies on other repositories
 
