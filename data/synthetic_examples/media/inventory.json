@@ -1,0 +1,131 @@
+{
+  "schema": "media-inventory@1",
+  "uses": [
+    "development",
+    "evaluation"
+  ],
+  "rights": [
+    {
+      "id": "own-constructed",
+      "license_ref": "MIT",
+      "allowed_uses": [
+        "development",
+        "evaluation"
+      ],
+      "consent": "no_persons",
+      "evidence": "Patterns computed for this repository, without a camera, a person or foreign material."
+    }
+  ],
+  "groups": [
+    {
+      "id": "rings-series",
+      "kind": "series",
+      "source": "Both patterns use the same formula with another centre."
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "gradient-01",
+      "sha256": "b3fe681c552cb48db5776e9f628ce09ae482775bd487a3a401a115e3c310e44c",
+      "source": "https://github.com/BenBotsch/MediaForensicsLab",
+      "rights_ref": "own-constructed",
+      "parent_ids": [],
+      "group_ids": []
+    },
+    {
+      "asset_id": "gradient-01-copy",
+      "sha256": "eb598564f3716c4eecdb35cfbb47cd00eec10078f304d22b4925e880874ca2f2",
+      "source": "https://github.com/BenBotsch/MediaForensicsLab",
+      "rights_ref": "own-constructed",
+      "parent_ids": [
+        "gradient-01"
+      ],
+      "group_ids": []
+    },
+    {
+      "asset_id": "gradient-01-edit",
+      "sha256": "1542172eea5f2d4b67b177ba3ddbf5a3c8b93e38587c3002d159ed1f757f6c62",
+      "source": "https://github.com/BenBotsch/MediaForensicsLab",
+      "rights_ref": "own-constructed",
+      "parent_ids": [
+        "gradient-01"
+      ],
+      "group_ids": []
+    },
+    {
+      "asset_id": "checker-01",
+      "sha256": "2882f15c6457e86b3fe95114efe97e7129f13fc494c4c855c00aacefe19e790e",
+      "source": "https://github.com/BenBotsch/MediaForensicsLab",
+      "rights_ref": "own-constructed",
+      "parent_ids": [],
+      "group_ids": []
+    },
+    {
+      "asset_id": "checker-01-copy",
+      "sha256": "a0aeac4d037ccdb1c912a1c716f74d704766439b82abd398eb157f7d06cb02e5",
+      "source": "https://github.com/BenBotsch/MediaForensicsLab",
+      "rights_ref": "own-constructed",
+      "parent_ids": [
+        "checker-01"
+      ],
+      "group_ids": []
+    },
+    {
+      "asset_id": "stripes-01",
+      "sha256": "4dc6a2c81a2781efdf2ede76581ae23de0f2e7b064a0de9e7e595dcaf1ca34f1",
+      "source": "https://github.com/BenBotsch/MediaForensicsLab",
+      "rights_ref": "own-constructed",
+      "parent_ids": [],
+      "group_ids": []
+    },
+    {
+      "asset_id": "dots-01",
+      "sha256": "1fd97dda503abc0aa46d475c4bca2860c431322885e152a0a08e1cc86f58f699",
+      "source": "https://github.com/BenBotsch/MediaForensicsLab",
+      "rights_ref": "own-constructed",
+      "parent_ids": [],
+      "group_ids": []
+    },
+    {
+      "asset_id": "stripes-dots-blend",
+      "sha256": "2a8287e2f7917b00972d70c3ffdc07f31dca7586add722fb45347f9f83ee6c8a",
+      "source": "https://github.com/BenBotsch/MediaForensicsLab",
+      "rights_ref": "own-constructed",
+      "parent_ids": [
+        "dots-01",
+        "stripes-01"
+      ],
+      "group_ids": []
+    },
+    {
+      "asset_id": "rings-01",
+      "sha256": "1a461c910d794282ee3ad4d70389bb007cf1a2e34d181642a80587c71b724fb0",
+      "source": "https://github.com/BenBotsch/MediaForensicsLab",
+      "rights_ref": "own-constructed",
+      "parent_ids": [],
+      "group_ids": [
+        "rings-series"
+      ]
+    },
+    {
+      "asset_id": "rings-02",
+      "sha256": "d636b2507633c080214df5a5eacfcd3d294861fde931c4884429a5e90cf40e8b",
+      "source": "https://github.com/BenBotsch/MediaForensicsLab",
+      "rights_ref": "own-constructed",
+      "parent_ids": [],
+      "group_ids": [
+        "rings-series"
+      ]
+    },
+    {
+      "asset_id": "rings-02-copy",
+      "sha256": "436d4ce5c51b85279a4b7696d619053b9ae66c4ffeb8af5f6596a41fd7cba20e",
+      "source": "https://github.com/BenBotsch/MediaForensicsLab",
+      "rights_ref": "own-constructed",
+      "parent_ids": [
+        "rings-02"
+      ],
+      "group_ids": []
+    }
+  ]
+}

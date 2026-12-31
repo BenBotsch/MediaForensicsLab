@@ -50,6 +50,7 @@ uv run --frozen ruff format --check .
 uv run --frozen mypy
 uv run --frozen pytest
 uv run --frozen python scripts/validate_planning.py
+uv run --frozen python scripts/build_fixtures.py --check
 ```
 
 Also run `git status` and `git diff --check` and read the complete diff.

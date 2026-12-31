@@ -6,7 +6,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.14"
-dependencies = []
+dependencies = ["bb-research-contracts==0.1.0"]
 
 [project.urls]
 Repository = "https://github.com/BenBotsch/MediaForensicsLab"
@@ -20,6 +20,10 @@ packages = ["src/mediaforensicslab"]
 
 [dependency-groups]
 dev = ["mypy", "pytest", "ruff"]
+
+# Commit of the tag v0.1.0. The entry is removed once the package is on PyPI (ADR-005).
+[tool.uv.sources]
+bb-research-contracts = { git = "https://github.com/BenBotsch/ResearchKit", rev = "fefd33e4a411965eb648210c4e1bd97314015461", subdirectory = "packages/contracts" }
 
 [tool.ruff]
 line-length = 100

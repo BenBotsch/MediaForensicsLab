@@ -9,9 +9,12 @@ import pytest
 SOURCE = Path(__file__).resolve().parent.parent / "src"
 DOMAIN = "mediaforensicslab.domain"
 
+# Contracts without dependencies of their own. Everything else belongs behind a port (ADR-005).
+ALLOWED = {"bb_contracts"}
+
 
 def forbidden_imports(source: str, package: str) -> set[str]:
-    """Return imports of a module in `package` outside the standard library and the domain."""
+    """Return imports of a module in `package` that the domain must not use."""
     found: set[str] = set()
     for node in ast.walk(ast.parse(source)):
         if isinstance(node, ast.Import):
@@ -29,7 +32,7 @@ def forbidden_imports(source: str, package: str) -> set[str]:
     return {
         name
         for name in found
-        if name.partition(".")[0] not in sys.stdlib_module_names
+        if name.partition(".")[0] not in sys.stdlib_module_names | ALLOWED
         and name != DOMAIN
         and not name.startswith(f"{DOMAIN}.")
     }
@@ -64,6 +67,7 @@ def test_forbidden_import_is_detected(source: str, expected: set[str]) -> None:
     "source",
     [
         "import json",
+        "from bb_contracts import Digest",
         "from . import x",
         "from ..provenance import x",
         "from mediaforensicslab.domain.asset import x",

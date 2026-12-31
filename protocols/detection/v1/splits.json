@@ -1,0 +1,20 @@
+{
+  "id": "mediaforensicslab-fixtures-v1",
+  "dataset_digest": "0f41e995ee2e9f9c0dce9d476edaee24601f71b7d22b2138ceb6a0dc09c8ad0a",
+  "method": "manual-cluster-assignment@1",
+  "seed": 0,
+  "partitions": {
+    "development": [
+      "checker-01"
+    ],
+    "test": [
+      "rings-01"
+    ],
+    "train": [
+      "dots-01",
+      "gradient-01"
+    ]
+  },
+  "exclusions": [],
+  "digest": "aa989d7276fa84d6137b0b83b92a989b3f6cb28f5acb78fd8d875076cb7beb85"
+}

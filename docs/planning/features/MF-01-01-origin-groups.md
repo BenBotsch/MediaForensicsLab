@@ -2,7 +2,7 @@
 id: MF-01-01
 title: "Rights, origin and group manifest"
 epic: MF-01
-status: ready
+status: review
 priority: p1
 owner: unassigned
 depends_on: [MF-01-04, RK-01-06]
@@ -31,9 +31,9 @@ The limits of the epic apply.
 
 ## Acceptance
 
-- [ ] Derivatives never appear in another split
-- [ ] A component that covers almost the whole dataset is reported as a limitation
-- [ ] Media without documented rights stay blocked
+- [x] Derivatives never appear in another split
+- [x] A component that covers almost the whole dataset is reported as a limitation
+- [x] Media without documented rights stay blocked
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -65,3 +65,8 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: MF-01-04 added as a dependency, and the evidence of the proposed first issue added to the artifacts.
 - 2026-12-31: The maintainer chose `protocols/detection/v1/` and the field `origin_cluster`. The duration moved to MF-01-02, because an asset is documented before it is decoded.
 - 2026-12-31: Status set to `ready`, because MF-01-04 and RK-01-06 are done.
+- 2026-12-31: Inventory, cluster check and rights gate added in `src/mediaforensicslab/domain/asset/`, with eleven constructed patterns, their manifest, a report with limitations and a split. The status is `review`, because CI has not run yet and ADR-004 and ADR-005 are not confirmed.
+- 2026-12-31: The tests failed before the module existed. All 57 tests, lint, format and types then passed on Windows 11 and in a Linux container with Python 3.12, and the tests also passed on Windows with Python 3.13. pip-audit found no known vulnerability. It skips the contracts.
+- 2026-12-31: `uv run python scripts/build_fixtures.py --check` reports 11 usable media in 4 clusters. No fixture is blocked and the largest cluster has three media, so the list of limitations is empty. Blocked media and large clusters are only tested with constructed inventories.
+- 2026-12-31: Known limits. The inventory is trusted, so a relation that nobody documented stays unnoticed unless two files are identical. Whether a rights record is true remains the task of a review. A blocked file must not lie in the fixture folder, but nothing searches the rest of the repository. The split only checks mechanics and supports no statement about a detector.
+- 2026-12-31: No change in ResearchKit is needed. The lab builds `DatasetManifest` and `SplitManifest` of version 0.1.0 and has its own check that a split covers all clusters, as LexReason does. Baseline, model card, migration and hardware of the definition of done do not apply, because there is no model and no earlier version.

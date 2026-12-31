@@ -35,7 +35,9 @@ jobs:
       - run: uv run --frozen mypy
       - run: uv run --frozen pytest
       - run: uv run --frozen python scripts/validate_planning.py
-      - run: uv export --frozen --all-groups --no-emit-project -o requirements.txt
+      - run: uv run --frozen python scripts/build_fixtures.py --check
+      # The contracts come from a Git commit and have no entry in the vulnerability database.
+      - run: uv export --frozen --all-groups --no-emit-project --no-emit-package bb-research-contracts -o requirements.txt
       - run: uvx pip-audit -r requirements.txt --disable-pip
 
   # This job never installs the project, so a local import cannot hide a file missing in the wheel.

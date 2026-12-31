@@ -47,6 +47,11 @@ wheels = [
 ]
 
 [[package]]
+name = "bb-research-contracts"
+version = "0.1.0"
+source = { git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Fcontracts&rev=fefd33e4a411965eb648210c4e1bd97314015461#fefd33e4a411965eb648210c4e1bd97314015461" }
+
+[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -110,6 +115,9 @@ wheels = [
 name = "mediaforensicslab"
 version = "0.1.0.dev0"
 source = { editable = "." }
+dependencies = [
+    { name = "bb-research-contracts" },
+]
 
 [package.dev-dependencies]
 dev = [
@@ -119,6 +127,7 @@ dev = [
 ]
 
 [package.metadata]
+requires-dist = [{ name = "bb-research-contracts", git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Fcontracts&rev=fefd33e4a411965eb648210c4e1bd97314015461" }]
 
 [package.metadata.requires-dev]
 dev = [

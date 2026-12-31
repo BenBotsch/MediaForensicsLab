@@ -33,10 +33,16 @@ def test_wheel_installs_in_fresh_environment(tmp_path: Path) -> None:
     venv = tmp_path / "venv"
     run(uv, "venv", "--no-project", "--python", "3.12", venv, cwd=tmp_path)
     python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    # The contracts are not on PyPI yet, so the lockfile names the commit that they come from.
+    locked = tmp_path / "requirements.txt"
+    export = (uv, "export", "--frozen", "--no-dev", "--no-emit-project", "--no-hashes")
+    run(*export, "--project", ROOT, "-o", locked, cwd=tmp_path)
     # The cache of uv may still hold an older wheel with the same version.
-    run(uv, "pip", "install", "--no-cache", "--python", python, wheel, cwd=tmp_path)
+    fresh = ("--refresh-package", "mediaforensicslab")
+    install = (uv, "pip", "install", *fresh, "--python", python)
+    run(*install, "-r", locked, wheel, cwd=tmp_path)
 
-    code = "import mediaforensicslab.domain as d; print(d.__file__)"
+    code = "import mediaforensicslab.domain.asset as d; print(d.__file__)"
     location = Path(run(python, "-c", code, cwd=tmp_path)).resolve()
     assert location.is_relative_to(venv.resolve())
-    assert (location.parent.parent / "py.typed").is_file()
+    assert (location.parents[2] / "py.typed").is_file()

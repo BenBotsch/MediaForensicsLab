@@ -11,11 +11,12 @@ flowchart TD
     BOOT["Composition root"] --> IMP
     BOOT --> UC
     UC --> RK["ResearchKit contracts"]
+    DOM --> RK
     RUN["Benchmark runner"] --> UC
     RUN --> SC["Separate scorer with references"]
 ```
 
-The arrows show dependencies. The domain stays independent of interface, databases, model vendors and network. The runner hands immutable predictions to the scorer only after it has finished, and the model process has no access to the hidden references. No media enter central telemetry.
+The arrows show dependencies. The domain stays independent of interface, databases, model vendors and network. It uses the data types of the ResearchKit contracts ([ADR-005](../adr/ADR-005-pinned-contracts.md)). The runner hands immutable predictions to the scorer only after it has finished, and the model process has no access to the hidden references. No media enter central telemetry.
 
 ## Modules and ports
 
@@ -30,7 +31,7 @@ The arrows show dependencies. The domain stays independent of interface, databas
 
 | Record | Fields | Invariant |
 |---|---|---|
-| Asset | sha256, source, rights_ref, parent_ids, origin_cluster | All derivatives stay in the same partition |
+| Asset | asset_id, sha256, source, rights_ref, parent_ids, group_ids, origin_cluster | All derivatives stay in the same partition |
 | Decoding | asset_id, duration_ms, decode_revision | The duration belongs to one decoder revision |
 | Window | asset_id, channel, start_ms, end_ms, sample_rate, decode_revision | Half-open bounds within the decoded length |
 | Signal | window_id, detector_rev, raw_score, quality, abstention_reason | Not evaluable is a state of its own |
@@ -64,7 +65,7 @@ The layout follows the lab guide. Paths that differ from the current rules are l
 
 ## Use of ResearchKit
 
-The lab starts with `bb-research-contracts`, `bb-research-bench` and `bb-research-testkit`. The packages for artifacts, evidence and uncertainty are optional. The lab has its own lockfile and installs published wheels instead of relative paths. A new strategy needs an approved [entry point](https://packaging.python.org/en/latest/specifications/entry-points/), an immutable ID, a version and a contract test. Nothing is imported from free user text.
+The lab starts with `bb-research-contracts`, `bb-research-bench` and `bb-research-testkit`. The packages for artifacts, evidence and uncertainty are optional. The lab has its own lockfile and installs published wheels instead of relative paths. Until the first release, it takes the contracts from a pinned commit. A new strategy needs an approved [entry point](https://packaging.python.org/en/latest/specifications/entry-points/), an immutable ID, a version and a contract test. Nothing is imported from free user text.
 
 Shared interfaces are Python protocols with typed input and results. Until the packages of ResearchKit are released, the contracts are tried out with local test doubles. The same contract test then runs against the double and the released implementation.
 
