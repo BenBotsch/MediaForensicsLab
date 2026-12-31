@@ -2,7 +2,7 @@
 id: MF-01-04
 title: "Package scaffold with CI on Windows and Linux"
 epic: MF-01
-status: review
+status: done
 priority: p1
 owner: unassigned
 depends_on: []
@@ -34,7 +34,7 @@ Domain records, ports and adapters belong to the features that use them. The lim
 
 - [x] A fresh clone installs from the lockfile and runs the tests on a CPU without a private key
 - [x] The built wheel can be imported outside the checkout
-- [ ] The domain package imports no vendor SDK, and CI checks this
+- [x] The domain package imports no vendor SDK, and CI checks this
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -66,3 +66,4 @@ No dependencies.
 - 2026-12-31: Hatchling builds a wheel without any module and reports no error when the source folder is missing. Only the installation test notices this.
 - 2026-12-31: Known limits. The import check reads import statements in `domain/` and does not see dynamic imports. It allows the whole standard library, including network and database modules. The build backend is limited to a version range and is not part of the lockfile. CI does not test Python 3.13.
 - 2026-12-31: No effect on ResearchKit. The package has no runtime dependency, and MF-01-01 adds the contracts. The points of the definition of done on demo, baseline, data, results, migration and model card do not apply, because the scaffold contains no function, data or model.
+- 2026-12-31: The [first CI run](https://github.com/BenBotsch/MediaForensicsLab/actions/runs/53038456093) of commit e94f47b passed on Ubuntu 24.04 and Windows 2025 with 21 tests each, and the wheel job passed. The third criterion is met and the status is `done`.

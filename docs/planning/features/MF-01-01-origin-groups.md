@@ -2,7 +2,7 @@
 id: MF-01-01
 title: "Rights, origin and group manifest"
 epic: MF-01
-status: planned
+status: ready
 priority: p1
 owner: unassigned
 depends_on: [MF-01-04, RK-01-06]
@@ -64,3 +64,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Scope extended from sections 2 and 7 of the lab guide.
 - 2026-12-31: MF-01-04 added as a dependency, and the evidence of the proposed first issue added to the artifacts.
 - 2026-12-31: The maintainer chose `protocols/detection/v1/` and the field `origin_cluster`. The duration moved to MF-01-02, because an asset is documented before it is decoded.
+- 2026-12-31: Status set to `ready`, because MF-01-04 and RK-01-06 are done.
