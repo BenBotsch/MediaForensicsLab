@@ -1,0 +1,13 @@
+{
+  "asset_id": "fixture-19-web",
+  "origin_group": "fixture-19",
+  "modality": ["video", "audio"],
+  "provenance": {"manifest": "absent", "trust": "unknown"},
+  "signals": [
+    {"channel": "visual", "start_ms": 2000, "end_ms": 4000, "score": 0.67, "scale": "raw"},
+    {"channel": "audio", "status": "insufficient_duration"}
+  ],
+  "claim_review": {"state": "not_assessed"},
+  "decision": "abstain",
+  "reason": "insufficient_supported_channels"
+}

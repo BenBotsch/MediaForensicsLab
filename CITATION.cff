@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "MediaForensicsLab"
+abstract: "Cross-generator media forensics with provenance checks, calibrated abstention and multimodal evidence reports."
+type: software
+authors:
+  - family-names: Botsch
+    given-names: Benny
+repository-code: "https://github.com/BenBotsch/MediaForensicsLab"
+license: MIT
