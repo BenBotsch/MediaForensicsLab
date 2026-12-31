@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of MediaForensicsLab. The feature files contain scope, acceptance criteria and tests. [MF-01-04](features/MF-01-04-package-scaffold.md) and [MF-01-01](features/MF-01-01-origin-groups.md) are done. The next feature is [MF-01-02](features/MF-01-02-isolated-decoder.md), which is ready.
+This file lists all features of MediaForensicsLab. The feature files contain scope, acceptance criteria and tests. [MF-01-04](features/MF-01-04-package-scaffold.md) and [MF-01-01](features/MF-01-01-origin-groups.md) are done. The next feature is [MF-01-02](features/MF-01-02-isolated-decoder.md), which waits for its CI run and the confirmation of ADR-006.
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. The order within an epic follows the dependencies. Dependencies between features are binding, those between epics give orientation. The [roadmap](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/roadmap.md) shows the order across all repositories.
 
@@ -11,7 +11,7 @@ Accept only media with documented rights and keep all derivatives of one origina
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
 | [MF-01-01](features/MF-01-01-origin-groups.md) | Rights, origin and group manifest | done | p1 | MF-01-04, RK-01-06 |
-| [MF-01-02](features/MF-01-02-isolated-decoder.md) | Isolated decoder with resource limits | ready | p1 | MF-01-01 |
+| [MF-01-02](features/MF-01-02-isolated-decoder.md) | Isolated decoder with resource limits | review | p1 | MF-01-01 |
 | [MF-01-03](features/MF-01-03-transformation-history.md) | Normalised copies with transformation history | planned | p1 | MF-01-02, RK-02-06 |
 | [MF-01-04](features/MF-01-04-package-scaffold.md) | Package scaffold with CI on Windows and Linux | done | p1 | none |
 

@@ -32,7 +32,7 @@ The arrows show dependencies. The domain stays independent of interface, databas
 | Record | Fields | Invariant |
 |---|---|---|
 | Asset | asset_id, sha256, source, rights_ref, parent_ids, group_ids, origin_cluster | All derivatives stay in the same partition |
-| Decoding | asset_id, duration_ms, decode_revision | The duration belongs to one decoder revision |
+| Decoding | asset_id, duration_ms, decode_revision, windows | The duration belongs to one decoder revision |
 | Window | asset_id, channel, start_ms, end_ms, sample_rate, decode_revision | Half-open bounds within the decoded length |
 | Signal | window_id, detector_rev, raw_score, quality, abstention_reason | Not evaluable is a state of its own |
 | Calibration | channel_set, dev_split, calibrator_digest, frozen_threshold | No adjustment on test sources |
@@ -78,7 +78,7 @@ RemoteSensingVQA motivates a control without image content, and GraphRAGLab moti
 ## Processing
 
 1. Rights and origin are documented per original. The unchanged file is checked for provenance first. Normalised copies are stored separately with their transformation history.
-2. The decoder runs in an isolated worker with limits for CPU, memory, runtime, pixels and frames. Only supported input is accepted, and referenced URLs are not fetched automatically.
+2. The decoder runs in an isolated worker with limits for CPU, memory, runtime, pixels and frames. Only [supported input](../adr/ADR-006-decoder-worker.md) is accepted, and referenced URLs are not fetched automatically.
 3. Connected groups of the same originals and identities are formed before frames are extracted. Only existing authorised group IDs are used.
 4. Audio and image scores are aggregated per origin. The fusion model is fitted on out-of-fold scores of the training data. Calibration and threshold use separate development data. A missing channel is never treated as a probability of zero.
 5. Insufficient quality, an unknown modality or strong disagreement lead to abstention with a reason.

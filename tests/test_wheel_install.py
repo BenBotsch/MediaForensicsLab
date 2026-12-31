@@ -42,7 +42,9 @@ def test_wheel_installs_in_fresh_environment(tmp_path: Path) -> None:
     install = (uv, "pip", "install", *fresh, "--python", python)
     run(*install, "-r", locked, wheel, cwd=tmp_path)
 
-    code = "import mediaforensicslab.domain.asset as d; print(d.__file__)"
+    # The worker needs Pillow, so this also checks the dependencies of the wheel.
+    names = "mediaforensicslab.adapters.decoder_worker, mediaforensicslab.domain.asset as d"
+    code = f"import {names}; print(d.__file__)"
     location = Path(run(python, "-c", code, cwd=tmp_path)).resolve()
     assert location.is_relative_to(venv.resolve())
     assert (location.parents[2] / "py.typed").is_file()

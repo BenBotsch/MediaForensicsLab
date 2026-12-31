@@ -38,7 +38,8 @@ jobs:
       - run: uv run --frozen python scripts/build_fixtures.py --check
       # The contracts come from a Git commit and have no entry in the vulnerability database.
       - run: uv export --frozen --all-groups --no-emit-project --no-emit-package bb-research-contracts -o requirements.txt
-      - run: uvx pip-audit -r requirements.txt --disable-pip
+      # The CVE is in ImageMath of Pillow, which the worker cannot load, and has no fix yet (ADR-006).
+      - run: uvx pip-audit -r requirements.txt --disable-pip --ignore-vuln CVE-2026-137940
 
   # This job never installs the project, so a local import cannot hide a file missing in the wheel.
   wheel:

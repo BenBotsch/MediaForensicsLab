@@ -4,7 +4,7 @@
 
 MediaForensicsLab examines whether a detector remains reliable with unknown generators. It reports source, technical editing, model signals and the claim about the content as separate statements, and it abstains when the evidence is insufficient.
 
-> **Status.** This repository contains the plan, a check of rights, origin and groups with eleven constructed patterns and one constructed report. There is no detector yet, and nothing has been measured.
+> **Status.** This repository contains the plan, a check of rights, origin and groups with eleven constructed patterns, an isolated decoder for pictures and WAV files and one constructed report. There is no detector yet, and nothing has been measured.
 
 ## First demo
 
