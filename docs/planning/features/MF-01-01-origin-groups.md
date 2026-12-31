@@ -2,7 +2,7 @@
 id: MF-01-01
 title: "Rights, origin and group manifest"
 epic: MF-01
-status: review
+status: done
 priority: p1
 owner: unassigned
 depends_on: [MF-01-04, RK-01-06]
@@ -71,3 +71,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Known limits. The inventory is trusted, so a relation that nobody documented stays unnoticed unless two files are identical. Whether a rights record is true remains the task of a review. A blocked file must not lie in the fixture folder, but nothing searches the rest of the repository. The split only checks mechanics and supports no statement about a detector.
 - 2026-12-31: No change in ResearchKit is needed. The lab builds `DatasetManifest` and `SplitManifest` of version 0.1.0 and has its own check that a split covers all clusters, as LexReason does. Baseline, model card, migration and hardware of the definition of done do not apply, because there is no model and no earlier version.
 - 2026-12-31: The maintainer accepted ADR-004 and ADR-005. The CI run is still open.
+- 2026-12-31: CI run [53039760051](https://github.com/BenBotsch/MediaForensicsLab/actions/runs/53039760051) passed on Windows 2025 and Ubuntu 24.04 with 57 tests each, and the wheel job passed as well. The status is `done`. RK-01-06 is still open in ResearchKit. The feature uses the contracts of the tag v0.1.0 and did not need the schema export.

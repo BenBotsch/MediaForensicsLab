@@ -2,7 +2,7 @@
 id: MF-01-02
 title: "Isolated decoder with resource limits"
 epic: MF-01
-status: planned
+status: ready
 priority: p1
 owner: unassigned
 depends_on: [MF-01-01]
@@ -63,3 +63,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Scope, acceptance and tests extended from sections 2, 3 and 7 of the lab guide.
 - 2026-12-31: `duration_ms` moved here from the `Asset` record of MF-01-01 by decision of the maintainer.
+- 2026-12-31: MF-01-01 is done, so this feature is `ready`.
